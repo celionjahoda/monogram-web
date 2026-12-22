@@ -1,11 +1,35 @@
 # Monogram – web kapely
 
-Web se staví znovu od začátku.
+Statický web (HTML, CSS, JavaScript). Nic se nesestavuje, stačí nahrát složku na hosting.
 
-Ve složce `assets` zůstal materiál ze starého webu:
+- `index.html`, `vystoupeni.html`, `o-kapele.html`, `hudba.html`, `video.html`, `fotogalerie.html`, `obchod.html`, `kontakt.html` – stránky. Menu a patička jsou v každé z nich, změna se dělá ve všech osmi.
+- `assets/css/style.css` – vzhled, barvy jsou nahoře v `:root`
+- `assets/js/koncerty.js` – seznam vystoupení
+- `assets/js/main.js` – menu, přehrávač, galerie, objednávka
+- `assets/img/logo.svg` – logo
 
-- `assets/img` – fotky kapely, členů a obaly alb
-- `assets/audio` – ukázky skladeb (MP3)
-- `assets/files` – PDF ke stažení (repertoár, stage plan, článek)
+## Přidat vystoupení
 
-Starou verzi webu najdete v historii gitu (commit `45e2fb3`).
+Do `assets/js/koncerty.js` přidejte řádek:
+
+```js
+{ date: "2027-03-14", title: "Koncert Monogramu", place: "Praha", venue: "Malostranská beseda", time: "19:30" },
+```
+
+Web podle data sám pozná, jestli je vystoupení nadcházející, nebo uplynulé.
+
+## Objednávky CD
+
+Formulář připraví objednávku v e-mailu zákazníka na adresu z atributu `data-mail` v `obchod.html`. Nic se neukládá.
+
+## Náhled na počítači
+
+```bash
+npx serve .
+```
+
+## Po přesunu na monogram.cz
+
+V hlavičkách stránek změňte adresu obrázku `og:image` (náhled při sdílení) na novou doménu.
+
+Písmo Red Hat Display a Red Hat Text, licence SIL OFL v `assets/fonts`.
