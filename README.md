@@ -19,6 +19,10 @@ Do `assets/js/koncerty.js` přidejte řádek:
 
 Web podle data sám pozná, jestli je vystoupení nadcházející, nebo uplynulé.
 
+## Po každé změně CSS nebo JS
+
+Zvyšte číslo za `?v=` u `style.css`, `main.js` a `koncerty.js` ve všech HTML souborech. Jinak lidem prohlížeč ještě chvíli ukazuje starou verzi. Obrázky nemažte ve stejné chvíli, kdy je stránka přestane používat.
+
 ## Objednávky CD
 
 Formulář připraví objednávku v e-mailu zákazníka na adresu z atributu `data-mail`. Nic se neukládá.
