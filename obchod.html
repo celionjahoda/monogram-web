@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obchod | Monogram</title>
+  <meta name="description" content="Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Obchod | Monogram">
+  <meta property="og:description" content="Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <nav class="nav stuck" aria-label="Hlavní menu">
+    <a class="nav-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+    <a href="hudba.html">Hudba</a>
+    <a href="vystoupeni.html">Vystoupení</a>
+    <a href="video.html">Video</a>
+    <a href="o-kapele.html">O kapele</a>
+    <a href="fotogalerie.html">Fotogalerie</a>
+    <a href="obchod.html" aria-current="page">Obchod</a>
+    <a href="kontakt.html">Kontakt</a>
+    <span class="nav-mark" aria-hidden="true"></span>
+  </nav>
+
+  <main id="obsah" class="page">
+    <h1 class="title">Obchod</h1>
+    <div class="shop">
+      <form data-mail="jahod250@gmail.com" novalidate>
+        <div class="goods">
+          <h2>CD</h2>
+          <ul>
+            <li id="simple-man" data-name="Simple Man" data-year="2019" data-price="250"><img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt="" loading="lazy"><p><b>Simple Man</b> 2019, 250 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Simple Man">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Simple Man"><button class="press" type="button" data-step="1" aria-label="Přidat Simple Man">+</button></div></li>
+            <li id="take-it-easy" data-name="Take It Easy" data-year="2015" data-price="200"><img src="assets/img/alba/take-it-easy.jpg" width="1000" height="1000" alt="" loading="lazy"><p><b>Take It Easy</b> 2015, 200 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Take It Easy">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Take It Easy"><button class="press" type="button" data-step="1" aria-label="Přidat Take It Easy">+</button></div></li>
+            <li id="hit-the-road" data-name="Hit The Road" data-year="2010" data-price="200"><img src="assets/img/alba/hit.jpg" width="200" height="197" alt="" loading="lazy"><p><b>Hit The Road</b> 2010, 200 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Hit The Road">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Hit The Road"><button class="press" type="button" data-step="1" aria-label="Přidat Hit The Road">+</button></div></li>
+            <li id="siesta" data-name="Siesta" data-year="2000" data-price="200"><img src="assets/img/alba/siesta.jpg" width="200" height="199" alt="" loading="lazy"><p><b>Siesta</b> 2000, 200 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Siesta">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Siesta"><button class="press" type="button" data-step="1" aria-label="Přidat Siesta">+</button></div></li>
+          </ul>
+          <p class="sum" aria-live="polite">K objednávce se připočte dobírka 80 Kč. <b>Celkem <output>0 Kč</output></b></p>
+          <p class="error" id="e-goods" hidden></p>
+        </div>
+        <div class="address">
+          <h2>Doručovací údaje</h2>
+          <div class="field"><label for="f-jmeno">Jméno</label><input id="f-jmeno" name="jmeno" autocomplete="given-name" required aria-describedby="e-jmeno"><p class="error" id="e-jmeno" hidden></p></div>
+          <div class="field"><label for="f-prijmeni">Příjmení</label><input id="f-prijmeni" name="prijmeni" autocomplete="family-name" required aria-describedby="e-prijmeni"><p class="error" id="e-prijmeni" hidden></p></div>
+          <div class="field full"><label for="f-ulice">Ulice a číslo</label><input id="f-ulice" name="ulice" autocomplete="street-address" required aria-describedby="e-ulice"><p class="error" id="e-ulice" hidden></p></div>
+          <div class="field"><label for="f-mesto">Město</label><input id="f-mesto" name="mesto" autocomplete="address-level2" required aria-describedby="e-mesto"><p class="error" id="e-mesto" hidden></p></div>
+          <div class="field"><label for="f-psc">PSČ</label><input id="f-psc" name="psc" autocomplete="postal-code" inputmode="numeric" required aria-describedby="e-psc"><p class="error" id="e-psc" hidden></p></div>
+          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email" hidden></p></div>
+          <div class="field"><label for="f-telefon">Telefon (nepovinné)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel" aria-describedby="e-telefon"><p class="error" id="e-telefon" hidden></p></div>
+          <div class="field full"><label for="f-zprava">Zpráva (nepovinné)</label><textarea id="f-zprava" name="zprava" rows="3"></textarea></div>
+          <div class="full"><button class="btn" type="submit">Připravit objednávku</button></div>
+          <div class="full order" role="status" hidden>
+            <p>Objednávka je připravená ve vašem e-mailu, zbývá ji odeslat. Pokud se e-mail neotevřel, zkopírujte text a pošlete ho na jahod250@gmail.com.</p>
+            <pre></pre>
+            <button class="btn btn-line" type="button" data-copy>Kopírovat text</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <span data-current-year>2026</span> Monogram</p>
+    <p><a href="tel:+420603201392">+420 603 201 392</a> <a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a> <a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
