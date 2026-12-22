@@ -326,3 +326,6 @@
     update();
   }
 })();
+
+/* Web běží i v rámu na jakubjahoda.cz/monogram: pošle mu aktuální stránku, aby se měnila adresa a titulek. */
+if (parent !== window) parent.postMessage({ monogramPage: location.pathname.split('/').pop().replace('.html', '') || 'index', title: document.title }, '*');
