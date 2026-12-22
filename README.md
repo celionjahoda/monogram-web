@@ -28,8 +28,10 @@ Formulář připraví objednávku v e-mailu zákazníka na adresu z atributu `da
 npx serve .
 ```
 
-## Po přesunu na monogram.cz
+## Zveřejnění
 
-V hlavičkách stránek změňte adresu obrázku `og:image` (náhled při sdílení) na novou doménu.
+Web běží přes GitHub Pages z větve `main` na adrese monogram.jakubjahoda.cz. Adresu určuje soubor `CNAME` a DNS záznam CNAME `monogram` → `celionjahoda.github.io`.
+
+Při přesunu na jinou doménu změňte `CNAME`, DNS a adresu obrázku `og:image` v hlavičkách stránek.
 
 Písmo Red Hat Display a Red Hat Text, licence SIL OFL v `assets/fonts`.
