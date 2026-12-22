@@ -6,6 +6,7 @@ Jedna statická stránka (HTML, CSS, JavaScript). Nic se nesestavuje. Všechny c
 - `assets/css/style.css` – vzhled, barvy jsou nahoře v `:root`
 - `assets/js/koncerty.js` – seznam vystoupení
 - `assets/js/main.js` – menu, alba, přehrávač, fotky, objednávka
+- `assets/img/kapela.webp`, `kapela-cela.webp` – vystřižená kapela pro úvod (počítač, mobil)
 
 ## Přidat vystoupení
 

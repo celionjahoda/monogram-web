@@ -10,20 +10,57 @@
   document.addEventListener("touchstart", () => {}, { passive: true }); // kvůli :active v iOS
   $("[data-current-year]").textContent = new Date().getFullYear();
 
-  /* ---------- menu ---------- */
-  const menu = $(".menu");
-  $(".bar-menu").addEventListener("click", () => menu.showModal());
-  menu.addEventListener("click", (e) => { if (e.target.closest("a, [data-close]")) menu.close(); });
-  matchMedia("(min-width: 901px)").addEventListener("change", () => menu.close());
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  document.documentElement.classList.add("js");
 
-  new IntersectionObserver(([e]) => document.body.classList.toggle("scrolled", !e.isIntersecting), { rootMargin: "-64px 0px 0px" }).observe($(".hero h1"));
+  /* ---------- menu: oranžové pole jezdí za aktuální sekcí ---------- */
+  const nav = $(".nav");
+  const mark = $(".nav-mark");
+  const links = $$(".nav a:not(.nav-logo)");
+  let here = null;
+  const moveMark = (a) => {
+    links.forEach((x) => x.classList.toggle("lit", x === a));
+    nav.classList.toggle("marked", !!a);
+    if (!a) return;
+    mark.style.width = `${a.offsetWidth}px`;
+    mark.style.transform = `translateX(${a.offsetLeft}px)`;
+  };
+  const setHere = (a) => {
+    here = a;
+    links.forEach((x) => { if (x === a) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+    moveMark(a);
+    if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+  };
+  const sections = links.map((a) => $(a.hash));
+  const spy = () => {
+    nav.classList.toggle("stuck", nav.getBoundingClientRect().top <= 0);
+    const line = innerHeight * 0.4;
+    let i = sections.findLastIndex((s) => s.getBoundingClientRect().top <= line);
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) i = links.length - 1;
+    const a = links[i] || null;
+    if (a !== here) setHere(a);
+  };
+  let waiting = false;
+  addEventListener("scroll", () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => { waiting = false; spy(); });
+  }, { passive: true });
+  if (matchMedia("(hover: hover)").matches) {
+    links.forEach((a) => a.addEventListener("pointerenter", () => moveMark(a)));
+    nav.addEventListener("pointerleave", () => moveMark(here));
+  }
+  new ResizeObserver(() => moveMark(here)).observe(nav);
+  $(".nav-logo").addEventListener("transitionend", () => moveMark(here));
+  spy();
 
-  const links = $$(".bar-nav a");
-  const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
-    const link = links.find((a) => a.hash === "#" + e.target.id);
-    if (e.isIntersecting) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
-  }), { rootMargin: "-30% 0px -69% 0px" });
-  links.forEach((a) => spy.observe($(a.hash)));
+  /* ---------- nadpisy vyjedou, když na ně dojde ---------- */
+  const rise = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    $(".big", e.target).classList.add("in");
+    rise.unobserve(e.target);
+  }), { rootMargin: "0px 0px -12% 0px" }); // sleduje se rodič, oříznutý nadpis by se nehlásil
+  $$(".big").forEach((h) => rise.observe(h.parentElement));
 
   /* ---------- přepínače ---------- */
   const segment = (box, onPick) => {
@@ -88,25 +125,12 @@
     showYear(years[0]);
   }
 
-  /* ---------- alba ---------- */
-  const tabs = $$('[role="tab"]');
-  const openAlbum = (tab) => tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", on);
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-  });
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => openAlbum(t));
-    t.addEventListener("keydown", (e) => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      const next = tabs[(to + tabs.length) % tabs.length];
-      openAlbum(next);
-      next.focus();
-    });
-  });
+  /* ---------- alba: police s CD, otevřené je vždy jedno ---------- */
+  const discs = $$(".disc");
+  discs.forEach((d) => $(".spine", d).addEventListener("click", () => discs.forEach((x) => {
+    x.classList.toggle("open", x === d);
+    $(".spine", x).setAttribute("aria-expanded", x === d);
+  })));
 
   /* ---------- přehrávač ---------- */
   const player = $(".player");
@@ -115,7 +139,7 @@
   const tracks = $$("button.track");
   let current = null;
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  const albumOf = (t) => t.closest(".album");
+  const albumOf = (t) => t.closest(".disc");
   const sync = () => {
     const playing = !audio.paused;
     player.classList.toggle("playing", playing);
@@ -159,28 +183,25 @@
   });
 
   /* ---------- video: YouTube se načte až po kliknutí ---------- */
-  if (!document.documentElement.hasAttribute("data-preview")) {
-    $$("a.clip").forEach((a) => a.addEventListener("click", (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      audio.pause();
-      const box = el("div", "", "clip");
-      const f = el("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1`;
-      f.title = a.textContent;
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      box.append(f, el("span", a.textContent));
-      a.replaceWith(box);
-      f.focus();
-    }));
-  }
+  const screen = $(".screen");
+  $$(".tv a").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    audio.pause();
+    const f = el("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1`;
+    f.title = $("b", a).textContent;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    screen.replaceChildren(f);
+    $$(".playlist a").forEach((x) => { if (x.dataset.id === a.dataset.id) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+    if (screen.getBoundingClientRect().top < nav.offsetHeight) $("#video").scrollIntoView();
+    f.focus({ preventScroll: true });
+  }));
 
   /* ---------- fotky ---------- */
-  const film = $(".film");
-  $$("[data-scroll]").forEach((b) => b.addEventListener("click", () => film.scrollBy({ left: b.dataset.scroll * film.clientWidth * 0.8 })));
   const light = $(".light");
-  const photos = $$("a", film);
+  const photos = $$(".wall a");
   let at = 0;
   const show = (n) => {
     at = (n + photos.length) % photos.length;
@@ -188,9 +209,30 @@
     img.src = photos[at].href;
     img.alt = $("img", photos[at]).alt;
   };
-  photos.forEach((a, n) => a.addEventListener("click", (e) => { e.preventDefault(); show(n); light.showModal(); }));
+  // fotka se plynule zvětší ze zdi a zase se do ní vrátí
+  const morph = async (from, change, to) => {
+    if (!document.startViewTransition || calm.matches) return change();
+    from().style.viewTransitionName = "foto";
+    const t = document.startViewTransition(async () => {
+      from().style.viewTransitionName = "";
+      change();
+      to().style.viewTransitionName = "foto";
+      await $("img", light).decode().catch(() => {});
+    });
+    await t.finished;
+    to().style.viewTransitionName = "";
+  };
+  const big = () => $("img", light);
+  const thumb = () => $("img", photos[at]);
+  const closeLight = () => morph(big, () => light.close(), thumb);
+  photos.forEach((a, n) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    at = n;
+    morph(thumb, () => { show(n); light.showModal(); }, big);
+  }));
+  light.addEventListener("cancel", (e) => { e.preventDefault(); closeLight(); });
   $$("[data-go]", light).forEach((b) => b.addEventListener("click", () => show(at + Number(b.dataset.go))));
-  $("[data-close]", light).addEventListener("click", () => light.close());
+  $("[data-close]", light).addEventListener("click", closeLight);
   light.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") show(at - 1);
     if (e.key === "ArrowRight") show(at + 1);
