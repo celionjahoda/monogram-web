@@ -27,4 +27,4 @@ Formulář připraví objednávku v e-mailu zákazníka na adresu z atributu `da
 npx serve .
 ```
 
-Písmo Instrument Sans, licence SIL OFL v `assets/fonts`.
+Písmo Montserrat, licence SIL OFL v `assets/fonts`.
