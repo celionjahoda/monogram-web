@@ -1,8 +1,9 @@
 # Monogram – web kapely
 
-Jedna statická stránka (HTML, CSS, JavaScript). Nic se nesestavuje. Všechny cesty jsou relativní, takže web funguje i v podsložce, třeba `/monogram/`.
+Statické stránky (HTML, CSS, JavaScript). Nic se nesestavuje. Menu a patička jsou v každém souboru zvlášť, změnu v nich je potřeba udělat ve všech. Všechny cesty jsou relativní, takže web funguje i v podsložce, třeba `/monogram/`.
 
-- `index.html` – obsah
+- `index.html` – úvod: přehled a novinky
+- `hudba.html`, `vystoupeni.html`, `video.html`, `o-kapele.html`, `fotogalerie.html`, `obchod.html`, `kontakt.html` – jednotlivé kategorie
 - `assets/css/style.css` – vzhled, barvy jsou nahoře v `:root`
 - `assets/js/koncerty.js` – seznam vystoupení
 - `assets/js/main.js` – menu, alba, přehrávač, fotky, objednávka
