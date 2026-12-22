@@ -10,24 +10,27 @@
   <meta property="og:title" content="O kapele | Monogram">
   <meta property="og:description" content="Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=2612221120">
+  <link rel="stylesheet" href="assets/css/style.css?v=2612221132">
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-  <nav class="nav stuck" aria-label="Hlavní menu">
-    <a class="nav-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
-    <a href="hudba.html">Hudba</a>
-    <a href="vystoupeni.html">Vystoupení</a>
-    <a href="video.html">Video</a>
-    <a href="o-kapele.html" aria-current="page">O kapele</a>
-    <a href="fotogalerie.html">Fotogalerie</a>
-    <a href="obchod.html">Obchod</a>
-    <a href="kontakt.html">Kontakt</a>
-    <span class="nav-mark" aria-hidden="true"></span>
-  </nav>
+  <header class="top">
+    <a class="top-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+    <button class="top-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Hlavní menu">
+      <span class="nav-mark" aria-hidden="true"></span>
+      <a href="hudba.html">Hudba</a>
+      <a href="vystoupeni.html">Vystoupení</a>
+      <a href="video.html">Video</a>
+      <a href="o-kapele.html" aria-current="page">O kapele</a>
+      <a href="fotogalerie.html">Fotogalerie</a>
+      <a href="obchod.html">Obchod</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </header>
 
-  <main id="obsah" class="page">
+  <main id="obsah" class="page wrap">
     <div class="title-row">
       <h1 class="title">O kapele</h1>
       <div class="seg" role="group" aria-label="Jazyk" data-lang><span class="seg-pill" aria-hidden="true"></span><button type="button" value="cs" aria-pressed="true">Česky</button><button type="button" value="en" aria-pressed="false">English</button></div>
@@ -54,7 +57,7 @@
       </div>
   
     <section class="members" aria-label="Členové kapely">
-      <article id="jaromir-jahoda">
+      <article class="card" id="jaromir-jahoda">
         <div class="pic"><img src="assets/img/foto/monogram-4.jpg" width="800" height="1200" alt="Jaromír Jahoda" loading="lazy"></div>
         <div class="who">
           <h3>Jaromír Jahoda</h3>
@@ -65,7 +68,7 @@
           <p><a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a></p>
         </div>
       </article>
-      <article id="zdenek-jahoda">
+      <article class="card" id="zdenek-jahoda">
         <div class="pic"><img src="assets/img/foto/monogram-3.jpg" width="800" height="1200" alt="Zdeněk Jahoda" loading="lazy"></div>
         <div class="who">
           <h3>Zdeněk Jahoda</h3>
@@ -76,7 +79,7 @@
           <p><a href="mailto:z.jahody@gmail.com">z.jahody@gmail.com</a></p>
         </div>
       </article>
-      <article id="jindra-vinkler">
+      <article class="card" id="jindra-vinkler">
         <div class="pic"><img src="assets/img/foto/monogram-5.jpg" width="800" height="1200" alt="Jindra Vinkler" loading="lazy"></div>
         <div class="who">
           <h3>Jindra Vinkler</h3>
@@ -87,7 +90,7 @@
           <p><a href="mailto:eldarien@seznam.cz">eldarien@seznam.cz</a></p>
         </div>
       </article>
-      <article id="erik-banic">
+      <article class="card" id="erik-banic">
         <div class="pic"><img src="assets/img/clenove/erik_02.jpg" width="700" height="1000" alt="Erik Banič" loading="lazy"></div>
         <div class="who">
           <h3>Erik Banič</h3>
@@ -102,10 +105,26 @@
   </main>
 
   <footer>
-    <p>© <span data-current-year>2026</span> Monogram</p>
-    <p><a href="tel:+420603201392">+420 603 201 392</a> <a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a> <a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a></p>
+    <div class="wrap">
+      <a class="foot-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+      <ul>
+        <li><a href="hudba.html">Hudba</a></li>
+        <li><a href="vystoupeni.html">Vystoupení</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="o-kapele.html">O kapele</a></li>
+        <li><a href="fotogalerie.html">Fotogalerie</a></li>
+        <li><a href="obchod.html">Obchod</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <p>
+        <a href="tel:+420603201392">+420 603 201 392</a>
+        <a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a>
+        <a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a>
+      </p>
+      <small>© <span data-current-year>2026</span> Monogram</small>
+    </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2612221120"></script>
+  <script src="assets/js/main.js?v=2612221132"></script>
 </body>
 </html>
