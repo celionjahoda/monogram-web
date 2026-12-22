@@ -1,12 +1,11 @@
 # Monogram – web kapely
 
-Statický web (HTML, CSS, JavaScript). Nic se nesestavuje, stačí nahrát složku na hosting.
+Jedna statická stránka (HTML, CSS, JavaScript). Nic se nesestavuje. Všechny cesty jsou relativní, takže web funguje i v podsložce, třeba `/monogram/`.
 
-- `index.html`, `vystoupeni.html`, `o-kapele.html`, `hudba.html`, `video.html`, `fotogalerie.html`, `obchod.html`, `kontakt.html` – stránky. Menu a patička jsou v každé z nich, změna se dělá ve všech osmi.
+- `index.html` – obsah
 - `assets/css/style.css` – vzhled, barvy jsou nahoře v `:root`
 - `assets/js/koncerty.js` – seznam vystoupení
-- `assets/js/main.js` – menu, přehrávač, galerie, objednávka
-- `assets/img/logo.svg` – logo
+- `assets/js/main.js` – menu, alba, přehrávač, fotky, objednávka
 
 ## Přidat vystoupení
 
@@ -20,7 +19,7 @@ Web podle data sám pozná, jestli je vystoupení nadcházející, nebo uplynul�
 
 ## Objednávky CD
 
-Formulář připraví objednávku v e-mailu zákazníka na adresu z atributu `data-mail` v `obchod.html`. Nic se neukládá.
+Formulář připraví objednávku v e-mailu zákazníka na adresu z atributu `data-mail`. Nic se neukládá.
 
 ## Náhled na počítači
 
@@ -28,10 +27,4 @@ Formulář připraví objednávku v e-mailu zákazníka na adresu z atributu `da
 npx serve .
 ```
 
-## Zveřejnění
-
-Web běží přes GitHub Pages z větve `main` na adrese monogram.jakubjahoda.cz. Adresu určuje soubor `CNAME` a DNS záznam CNAME `monogram` → `celionjahoda.github.io`.
-
-Při přesunu na jinou doménu změňte `CNAME`, DNS a adresu obrázku `og:image` v hlavičkách stránek.
-
-Písmo Red Hat Display a Red Hat Text, licence SIL OFL v `assets/fonts`.
+Písmo Montserrat, licence SIL OFL v `assets/fonts`.

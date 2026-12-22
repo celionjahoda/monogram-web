@@ -2,118 +2,411 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monogram</title>
   <meta name="description" content="Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Monogram">
   <meta property="og:title" content="Monogram">
   <meta property="og:description" content="Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.">
-  <meta property="og:image" content="https://monogram.jakubjahoda.cz/assets/img/foto/monogram_four.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="page-index">
+<body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-  <header class="top">
-    <a class="top-logo" href="index.html"><img src="assets/img/logo.svg" width="2220" height="645" alt="Monogram, úvod"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" aria-label="Hlavní menu">
-      <a href="index.html" aria-current="page">Úvod</a>
-      <a href="vystoupeni.html">Vystoupení</a>
-      <a href="o-kapele.html">O kapele</a>
-      <a href="hudba.html">Hudba</a>
-      <a href="video.html">Video</a>
-      <a href="fotogalerie.html">Fotogalerie</a>
-      <a href="obchod.html">Obchod</a>
-      <a href="kontakt.html">Kontakt</a>
+  <header class="bar">
+    <a class="bar-logo" href="#top" aria-label="Monogram, nahoru"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+    <nav class="bar-nav" aria-label="Hlavní menu">
+        <a href="#vystoupeni">Vystoupení</a>
+        <a href="#hudba">Hudba</a>
+        <a href="#video">Video</a>
+        <a href="#kapela">O kapele</a>
+        <a href="#fotogalerie">Fotogalerie</a>
+        <a href="#obchod">Obchod</a>
+        <a href="#kontakt">Kontakt</a>
     </nav>
+    <button class="bar-menu press" type="button" aria-haspopup="dialog">Menu</button>
   </header>
 
+  <dialog class="menu" aria-label="Menu">
+    <button class="press" type="button" data-close>Zavřít</button>
+    <nav aria-label="Menu na mobilu">
+        <a href="#vystoupeni">Vystoupení</a>
+        <a href="#hudba">Hudba</a>
+        <a href="#video">Video</a>
+        <a href="#kapela">O kapele</a>
+        <a href="#fotogalerie">Fotogalerie</a>
+        <a href="#obchod">Obchod</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+  </dialog>
+
   <main id="obsah">
-<section class="hero">
-      <h1><img src="assets/img/logo.svg" width="2220" height="645" alt="Monogram"></h1>
-      <div class="hero-photo"><img src="assets/img/foto/monogram-on-stage.jpg" width="2048" height="1387" alt="Erik Banič, Zdeněk Jahoda, Jindra Vinkler a Jaromír Jahoda na pódiu" fetchpriority="high"></div>
-      <div class="wrap hero-text">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <h1><img src="assets/img/logo.svg" width="2220" height="645" alt="Monogram"></h1>
         <p>Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.</p>
-        <div class="btns"><a class="btn" href="hudba.html">Poslechnout</a><a class="btn line" href="vystoupeni.html">Vystoupení</a></div>
+        <div class="actions">
+          <a class="btn press" href="#hudba">Poslechnout</a>
+          <a class="btn btn-line press" href="#vystoupeni">Vystoupení</a>
+        </div>
+      </div>
+      <div class="hero-photo"><img src="assets/img/foto/monogram_4.jpg" width="1500" height="1500" alt="Zdeněk Jahoda, Jindra Vinkler, Jaromír Jahoda a Erik Banič s nástroji před kamennou zdí" fetchpriority="high"></div>
+    </section>
+
+    <section class="shows white" id="vystoupeni">
+      <h2>Nadcházející vystoupení</h2>
+      <ul class="show-list" data-shows="upcoming"></ul>
+      <div class="past-head">
+        <h2>Uplynulá vystoupení</h2>
+        <div class="seg" role="group" aria-label="Rok" data-years><span class="seg-pill" aria-hidden="true"></span></div>
+      </div>
+      <ul class="show-list two" data-shows="past"></ul>
+      <noscript><p>Seznam vystoupení se zobrazí po zapnutí JavaScriptu.</p></noscript>
+    </section>
+
+    <section class="music orange" id="hudba">
+      <h2>Hudba</h2>
+      <div class="covers" role="tablist" aria-label="Alba">
+        <button class="press" type="button" role="tab" id="tab-simple-man" aria-controls="simple-man" aria-selected="true"><img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt="" loading="lazy"><span>Simple Man<br>2019</span></button>
+        <button class="press" type="button" role="tab" id="tab-take-it-easy" aria-controls="take-it-easy" aria-selected="false" tabindex="-1"><img src="assets/img/alba/take-it-easy.jpg" width="1000" height="1000" alt="" loading="lazy"><span>Take It Easy<br>2015</span></button>
+        <button class="press" type="button" role="tab" id="tab-hit-the-road" aria-controls="hit-the-road" aria-selected="false" tabindex="-1"><img src="assets/img/alba/hit.jpg" width="200" height="197" alt="" loading="lazy"><span>Hit The Road<br>2010</span></button>
+        <button class="press" type="button" role="tab" id="tab-cestou-odyssea" aria-controls="cestou-odyssea" aria-selected="false" tabindex="-1"><img src="assets/img/alba/cestou.jpg" width="200" height="199" alt="" loading="lazy"><span>Cestou Odyssea<br>2004</span></button>
+        <button class="press" type="button" role="tab" id="tab-siesta" aria-controls="siesta" aria-selected="false" tabindex="-1"><img src="assets/img/alba/siesta.jpg" width="200" height="199" alt="" loading="lazy"><span>Siesta<br>2000</span></button>
+        <button class="press" type="button" role="tab" id="tab-monogram-1997" aria-controls="monogram-1997" aria-selected="false" tabindex="-1"><img src="assets/img/alba/1997.jpg" width="200" height="200" alt="" loading="lazy"><span>Monogram<br>1997</span></button>
+      </div>
+      <div class="album" role="tabpanel" id="simple-man" aria-labelledby="tab-simple-man">
+        <div class="album-head">
+          <h3>Simple Man</h3>
+          <p>2019</p>
+          <button class="btn press" type="button" data-buy="Simple Man">Koupit CD za 250 Kč</button>
+        </div>
+        <ol>
+          <li><div class="track"><i>1</i><b>Cold Story</b><span>Jindřich Vinkler</span><time>3:02</time></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/2-simple-man.mp3"><i aria-hidden="true"></i><b>Simple Man</b><span>Jindřich Vinkler</span><time>2:26</time></button></li>
+          <li><div class="track"><i>3</i><b>Forest Creek</b><span>Jaromír Jahoda</span><time>3:28</time></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/4-our-song.mp3"><i aria-hidden="true"></i><b>Our Song</b><span>Jindřich Vinkler</span><time>3:15</time></button></li>
+          <li><button class="track" type="button" data-src="assets/audio/5-youre-lonesome-darlin.mp3"><i aria-hidden="true"></i><b>You're Lonesome, Darlin'</b><span>Jindřich Vinkler</span><time>3:09</time></button></li>
+          <li><div class="track"><i>6</i><b>I Was Young and Poor</b><span>Jindřich Vinkler</span><time>2:55</time></div></li>
+          <li><div class="track"><i>7</i><b>Missy Brown</b><span>Jindřich Vinkler</span><time>2:26</time></div></li>
+          <li><div class="track"><i>8</i><b>Dublin Streets</b><span>Zdeněk Jahoda</span><time>3:12</time></div></li>
+          <li><div class="track"><i>9</i><b>Christine &amp; Me</b><span>Jindřich Vinkler</span><time>2:47</time></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/10-my-blues.mp3"><i aria-hidden="true"></i><b>My Blues</b><span>Jindřich Vinkler</span><time>2:46</time></button></li>
+          <li><div class="track"><i>11</i><b>Elephants Valley</b><span>Zdeněk Jahoda</span><time>3:55</time></div></li>
+          <li><div class="track"><i>12</i><b>Restless Kind</b><span>Jindřich Vinkler</span><time>2:02</time></div></li>
+          <li><div class="track"><i>13</i><b>Son of a Farmer</b><span>Jindřich Vinkler</span><time>3:38</time></div></li>
+        </ol>
+      </div>
+      <div class="album" role="tabpanel" id="take-it-easy" aria-labelledby="tab-take-it-easy" hidden>
+        <div class="album-head">
+          <h3>Take It Easy</h3>
+          <p>2015</p>
+          <button class="btn press" type="button" data-buy="Take It Easy">Koupit CD za 200 Kč</button>
+        </div>
+        <ol>
+          <li><div class="track"><i>1</i><b>Marry Anne</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>2</i><b>Take It Easy</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>3</i><b>Soul of Old Man</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>4</i><b>Frozen Butterfly</b><span>Zdeněk Jahoda</span></div></li>
+          <li><div class="track"><i>5</i><b>Naše sny</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>6</i><b>Sweetheart of Mine</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>7</i><b>True Song</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>8</i><b>Time Is Running</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>9</i><b>Molotow Coctail</b><span>Jaromír Jahoda</span></div></li>
+          <li><div class="track"><i>10</i><b>Ikaros</b><span>Pepa Malina</span></div></li>
+          <li><div class="track"><i>11</i><b>Bard's Tale / Z kopečka z Bražce</b><span>Jindra Vinkler, Pepa Malina</span></div></li>
+          <li><div class="track"><i>12</i><b>That's What I Am</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>13</i><b>About This Town</b><span>Jindra Vinkler</span></div></li>
+          <li><div class="track"><i>14</i><b>Train's Almost Gone</b><span>Jindra Vinkler</span></div></li>
+        </ol>
+      </div>
+      <div class="album" role="tabpanel" id="hit-the-road" aria-labelledby="tab-hit-the-road" hidden>
+        <div class="album-head">
+          <h3>Hit The Road</h3>
+          <p>2010</p>
+          <button class="btn press" type="button" data-buy="Hit The Road">Koupit CD za 200 Kč</button>
+        </div>
+        <ol>
+          <li><button class="track" type="button" data-src="assets/audio/hit-the-road.mp3"><i aria-hidden="true"></i><b>Hit The Road</b><span>Jakub Racek</span><time>2:05</time></button></li>
+          <li><div class="track"><i>2</i><b>Carried Away</b><span>Jeff Stevens</span></div></li>
+          <li><div class="track"><i>3</i><b>July Blues</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>4</i><b>Whisky Shot</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>5</i><b>California Dream</b><span>Pavlína Jíšová, Jakub Racek</span></div></li>
+          <li><div class="track"><i>6</i><b>Cure For You</b><span>Jakub Racek</span></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/whatever-i-do.mp3"><i aria-hidden="true"></i><b>Whatever I Do</b><span>Jakub Racek</span><time>3:05</time></button></li>
+          <li><div class="track"><i>8</i><b>Lost Ant</b><span>Jaromír Jahoda</span></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/nelly-and-john.mp3"><i aria-hidden="true"></i><b>Nelly And John</b><span>Jakub Racek</span><time>4:40</time></button></li>
+          <li><div class="track"><i>10</i><b>Blue Like Jeans</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>11</i><b>Just a Little</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>12</i><b>Kyrill</b><span>Zdeněk Jahoda</span></div></li>
+          <li><div class="track"><i>13</i><b>Better Days</b><span>Pierre-Jean Lorre</span></div></li>
+        </ol>
+      </div>
+      <div class="album" role="tabpanel" id="cestou-odyssea" aria-labelledby="tab-cestou-odyssea" hidden>
+        <div class="album-head">
+          <h3>Cestou Odyssea</h3>
+          <p>2004</p>
+          <p>Vyprodáno</p>
+        </div>
+        <ol>
+          <li><button class="track" type="button" data-src="assets/audio/cestouodyssea.mp3"><i aria-hidden="true"></i><b>Cestou Odyssea</b><span>Universe</span><time>0:35</time></button></li>
+          <li><div class="track"><i>2</i><b>Sen</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>3</i><b>Kyvadlo časů</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>4</i><b>Pán, co kdysi doutník</b><span>Zdeněk Jahoda</span></div></li>
+          <li><div class="track"><i>5</i><b>Osud nikdo nezmění</b><span>Jakub Racek</span></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/jsemjarniprival.mp3"><i aria-hidden="true"></i><b>Jsem jarní příval</b><span>Petr Kůs</span><time>0:36</time></button></li>
+          <li><div class="track"><i>7</i><b>Ten plamen pálí dál</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>8</i><b>Vosa v lahvi</b><span>Jaromír Jahoda</span></div></li>
+          <li><div class="track"><i>9</i><b>Nechte slzy spát</b><span>Petr Kůs</span></div></li>
+          <li><div class="track"><i>10</i><b>Píseň univerzálního bluegrassáka</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>11</i><b>Jen pojď dál</b><span>Jakub Racek</span></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/slibychyby.mp3"><i aria-hidden="true"></i><b>Sliby chyby</b><span>Petr Kůs</span><time>0:18</time></button></li>
+          <li><div class="track"><i>13</i><b>Jake The Snake</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>14</i><b>Novej den</b><span>Jakub Racek</span></div></li>
+        </ol>
+      </div>
+      <div class="album" role="tabpanel" id="siesta" aria-labelledby="tab-siesta" hidden>
+        <div class="album-head">
+          <h3>Siesta</h3>
+          <p>2000</p>
+          <button class="btn press" type="button" data-buy="Siesta">Koupit CD za 200 Kč</button>
+        </div>
+        <ol>
+          <li><div class="track"><i>1</i><b>Ridin' My Thumb To Mexico</b><span>Johnny Rodriguez</span></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/fire.mp3"><i aria-hidden="true"></i><b>Fire &amp; Rain</b><span>James Taylor</span><time>0:30</time></button></li>
+          <li><div class="track"><i>3</i><b>Guthrie In The Rain</b><span>Jaromír Jahoda</span></div></li>
+          <li><div class="track"><i>4</i><b>Little Sadie</b><span>traditional</span></div></li>
+          <li><div class="track"><i>5</i><b>Alone &amp; Blue</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>6</i><b>Strawberry Milkshake</b><span>Zdeněk Jahoda</span></div></li>
+          <li><div class="track"><i>7</i><b>Joan Of Arc</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>8</i><b>Malibu</b><span>Jakub Racek</span></div></li>
+          <li><div class="track"><i>9</i><b>Gone</b><span>Liz Meyer</span></div></li>
+          <li><div class="track"><i>10</i><b>Steamroller</b><span>James Taylor</span></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/siesta.mp3"><i aria-hidden="true"></i><b>Siesta</b><span>Zdeněk Jahoda</span><time>0:16</time></button></li>
+        </ol>
+      </div>
+      <div class="album" role="tabpanel" id="monogram-1997" aria-labelledby="tab-monogram-1997" hidden>
+        <div class="album-head">
+          <h3>Monogram</h3>
+          <p>1997</p>
+          <p>Vyprodáno</p>
+        </div>
+        <ol>
+          <li><div class="track"><i>1</i><b>Lord I Fell In Love With Thee</b><span>Zbyněk Bureš</span></div></li>
+          <li><div class="track"><i>2</i><b>It's Raining In My Heart</b><span>Zdeněk Jahoda, Zbyněk Bureš</span></div></li>
+          <li><div class="track"><i>3</i><b>Jesus Rose From The Dead</b><span>Zbyněk Bureš</span></div></li>
+          <li><div class="track"><i>4</i><b>When The Grass Grows Over Me</b><span>Don Chapel</span></div></li>
+          <li><div class="track"><i>5</i><b>Mary Ann</b><span>Johnnie Stills, Lonnie Treat</span></div></li>
+          <li><div class="track"><i>6</i><b>In The Nettles</b><span>Zdeněk Jahoda</span></div></li>
+          <li><div class="track"><i>7</i><b>The Judgment Day Is Near</b><span>Zbyněk Bureš</span></div></li>
+          <li><div class="track"><i>8</i><b>The Field Of Blooming Flowers</b><span>Zbyněk Bureš</span></div></li>
+          <li><div class="track"><i>9</i><b>Melody For Baby</b><span>John Hadley</span></div></li>
+          <li><div class="track"><i>10</i><b>The Old Man In The Park</b><span>H. Poindexter</span></div></li>
+          <li><div class="track"><i>11</i><b>The Sun Of My Lifetime</b><span>Zbyněk Bureš</span></div></li>
+          <li><div class="track"><i>12</i><b>The Meadows Where The Railroad Ends</b><span>Zbyněk Bureš</span></div></li>
+          <li><button class="track" type="button" data-src="assets/audio/you_can.mp3"><i aria-hidden="true"></i><b>You Can Have Her</b><span>traditional</span><time>0:27</time></button></li>
+          <li><div class="track"><i>14</i><b>You'll Reap What You Have Sown</b><span>Zbyněk Bureš</span></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="white">
-      <div class="wrap news">
-        <h2>Novinky</h2>
-        <article>
-          <h3>Rozhovor Jaromíra Jahody s Donaldem Nitchiem pro Banjo Newsletter</h3>
-          <p>Český překlad si můžete stáhnout zde na našem webu ve formátu PDF.</p>
-          <p class="links"><a href="https://banjonews.com/2021-09/jaromir_jahoda_the_monogram_story.html" target="_blank" rel="noopener">Rozhovor anglicky</a><a href="assets/files/banjo-newsletter-cz.pdf">Český překlad (PDF)</a></p>
-        </article>
-        <article>
-          <h3>Nové CD Simple Man právě v prodeji!</h3>
-          <p class="links"><a href="obchod.html">Objednat CD za 250 Kč</a></p>
-        </article>
+    <section class="video" id="video">
+      <h2>Video</h2>
+      <div class="video-grid">
+        <a class="clip" href="https://www.youtube.com/watch?v=TIP6JVqBOMg" target="_blank" rel="noopener" data-id="TIP6JVqBOMg"><img src="assets/img/video/TIP6JVqBOMg.jpg" width="1280" height="720" alt="" loading="lazy"><span>Our Song</span></a>
+        <a class="clip" href="https://www.youtube.com/watch?v=Q4xuda5tx98" target="_blank" rel="noopener" data-id="Q4xuda5tx98"><img src="assets/img/video/Q4xuda5tx98.jpg" width="480" height="360" alt="" loading="lazy"><span>Mountain Man</span></a>
+        <a class="clip" href="https://www.youtube.com/watch?v=06dG-xdPWoY" target="_blank" rel="noopener" data-id="06dG-xdPWoY"><img src="assets/img/video/06dG-xdPWoY.jpg" width="1280" height="720" alt="" loading="lazy"><span>We're Like a Water</span></a>
+        <a class="clip" href="https://www.youtube.com/watch?v=s3FU67Hk8-g" target="_blank" rel="noopener" data-id="s3FU67Hk8-g"><img src="assets/img/video/s3FU67Hk8-g.jpg" width="1280" height="720" alt="" loading="lazy"><span>Oh Girl</span></a>
+        <a class="clip" href="https://www.youtube.com/watch?v=XdjSar1mf8c" target="_blank" rel="noopener" data-id="XdjSar1mf8c"><img src="assets/img/video/XdjSar1mf8c.jpg" width="1280" height="720" alt="" loading="lazy"><span>Take It Easy</span></a>
+        <a class="clip" href="https://www.youtube.com/watch?v=7AsmK4q0MBM" target="_blank" rel="noopener" data-id="7AsmK4q0MBM"><img src="assets/img/video/7AsmK4q0MBM.jpg" width="480" height="360" alt="" loading="lazy"><span>Hit The Road</span></a>
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <div class="row-head"><h2 data-shows-title>Vystoupení</h2><a href="vystoupeni.html">Všechna vystoupení</a></div>
-        <ul class="shows" data-shows="home"></ul>
-      </div>
-    </section>
-
-    <section class="faces" aria-label="Členové kapely">
-      <a href="o-kapele.html#jaromir-jahoda"><img src="assets/img/clenove/jarda_02.jpg" width="700" height="1000" alt="" loading="lazy"><span><b>Jaromír Jahoda</b>Banjo, zpěv</span></a>
-      <a href="o-kapele.html#zdenek-jahoda"><img src="assets/img/clenove/zdenek_02.jpg" width="700" height="1000" alt="" loading="lazy"><span><b>Zdeněk Jahoda</b>Mandolína, zpěv</span></a>
-      <a href="o-kapele.html#jindra-vinkler"><img src="assets/img/clenove/jindra_02.jpg" width="700" height="1000" alt="" loading="lazy"><span><b>Jindra Vinkler</b>Kytara, zpěv</span></a>
-      <a href="o-kapele.html#erik-banic"><img src="assets/img/clenove/erik_02.jpg" width="700" height="1000" alt="" loading="lazy"><span><b>Erik Banič</b>Kontrabas, zpěv</span></a>
-    </section>
-
-    <section class="orange">
-      <div class="wrap feature">
-        <img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt="Obal alba Simple Man" loading="lazy">
-        <div>
-          <h2>Simple Man</h2>
-          <ul class="tracks">
-            <li><button type="button" class="track" data-src="assets/audio/2-simple-man.mp3" data-album="Simple Man"><span>Simple Man</span><time>2:26</time></button></li>
-            <li><button type="button" class="track" data-src="assets/audio/4-our-song.mp3" data-album="Simple Man"><span>Our Song</span><time>3:15</time></button></li>
-            <li><button type="button" class="track" data-src="assets/audio/5-youre-lonesome-darlin.mp3" data-album="Simple Man"><span>You're Lonesome, Darlin'</span><time>3:09</time></button></li>
-            <li><button type="button" class="track" data-src="assets/audio/10-my-blues.mp3" data-album="Simple Man"><span>My Blues</span><time>2:46</time></button></li>
-          </ul>
-          <p class="links"><a href="hudba.html">Všechna alba</a><a href="obchod.html">Koupit CD</a></p>
+    <section class="about white" id="kapela">
+      <div class="about-photo"><img src="assets/img/foto/monogram-on-stage.jpg" width="2048" height="1387" alt="Erik Banič, Zdeněk Jahoda, Jindra Vinkler a Jaromír Jahoda hrají na pódiu" loading="lazy"></div>
+      <div class="about-text">
+        <div class="about-head">
+          <h2>O kapele</h2>
+          <div class="seg" role="group" aria-label="Jazyk" data-lang><span class="seg-pill" aria-hidden="true"></span><button type="button" value="cs" aria-pressed="true">Česky</button><button type="button" value="en" aria-pressed="false">English</button></div>
+        </div>
+        <div data-text="cs">
+            <p>Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.</p>
+            <p>V současné době hraje ve složení: Jaromír Jahoda (banjo, zpěv), Zdeněk Jahoda (mandolína, zpěv), Jindřich Vinkler (kytara, zpěv), Erik Banič (kontrabas, zpěv).</p>
+            <p>Repertoár skupiny tvoří hlavně autorské písně z dílny kytaristy Jindry Vinklera, převážně v angličtině, a také originální instrumentálky od ostatních členů skupiny.</p>
+            <p>Za 30 let hudební činnosti kapela Monogram nasbírala řadu významných ocenění na poli akustické hudby. V rámci hlasování ČBA (Česká bluegrassová asociace) byla několikrát vyhlášena jako Nejlepší instrumentální skupina. V letech 2008 a 2015 získala ocenění asociace EBMA jako Evropská skupina roku. Také jednotliví členové získali několikrát ocenění instrumentalista roku (banjo, kytara, mandolína).</p>
+            <p>Monogram pravidelně vystupuje na předních festivalech v České republice (Porta, Prázdniny v Telči, Zahrada, Stodola Michala Tučného aj.) a v řadě dalších zemí (Dánsku, Švédsku, Španělsku, Velké Británii, Francii). Kapela vystoupila také dvakrát na prestižním festivalu IBMA v Nashvillu v USA. Členové skupiny mají na svém kontě spolupráci s mnoha domácími i zahraničními umělci, např. Druhou trávou, Bratry Nedvědovými, Jiřím Suchým, Danielem Hůlkou, Danielem Landou, Slávkem Hanzlíkem, Chrisem Jonesem, Billem Keithem aj.</p>
+            <p>Skupina Monogram natočila celkem 6 alb. Tři z nich ocenila ČBA v rámci hlasování jako Album roku. Nejnovější je kompletně autorská deska <a href="#hudba">Simple Man</a>.</p>
+        </div>
+        <div data-text="en" lang="en" hidden>
+            <p>Prague band Monogram has been on the Czech and international scene for more than thirty years.</p>
+            <p>The current line-up is Jaromír Jahoda (banjo, vocals), Zdeněk Jahoda (mandolin, vocals), Jindřich Vinkler (guitar, lead vocals) and Erik Banič (upright bass, vocals). The repertoire is built mainly on original songs by guitarist Jindra Vinkler, mostly in English, along with original instrumentals by the other members.</p>
+            <p>Over the years the band has collected a number of awards in acoustic music. In the Czech Bluegrass Association polls it was named Best Instrumental Group several times, in 2008 and 2015 it received the EBMA award for European Group of the Year, and individual members have repeatedly won Instrumentalist of the Year on banjo, guitar and mandolin.</p>
+            <p>Monogram plays the leading Czech festivals (Porta, Prázdniny v Telči, Zahrada, Stodola Michala Tučného) and tours Denmark, Sweden, Spain, Great Britain and France. The band has twice performed at the IBMA festival in Nashville. Its members have worked with Druhá tráva, the Nedvěd Brothers, Jiří Suchý, Daniel Hůlka, Daniel Landa, Slávek Hanzlík, Chris Jones and Bill Keith, among others.</p>
+            <p>Monogram has recorded six albums, three of which were voted Album of the Year by the CBA. The latest is the all-original <a href="#hudba">Simple Man</a>.</p>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <div class="row-head"><h2>Video</h2><a href="video.html">Všechna videa</a></div>
-        <button class="video" type="button" data-id="Q4xuda5tx98" aria-label="Přehrát video Mountain Man"><img src="https://i.ytimg.com/vi/Q4xuda5tx98/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><span>Mountain Man</span></button>
+    <section class="members" aria-label="Členové kapely">
+      <article id="jaromir-jahoda">
+        <img src="assets/img/foto/monogram-4.jpg" width="800" height="1200" alt="Jaromír Jahoda" loading="lazy">
+        <div>
+          <h3>Jaromír Jahoda</h3>
+          <p class="role">Banjo, zpěv</p>
+          <p>Ve skupině působí od samotného počátku. Banjista roku (BAČR). Jeho spolupráce čítá různá hudební uskupení (Chris Jones and The Night Drivers, Liz Meyer, Fešáci, Noví Zelenáči, Modrotisk…). Jako studiový hráč se podílí na mnoha albech (Bratři Nedvědi, Nugget, The Cell…).</p>
+          <p>Kromě Monogramu je členem hudební skupiny Nugget (Rakousko), se kterou absolvoval také několik turné po USA, a spolu s bratrem Zdeňkem hraje v triu Groovy Lix kytaristy Slávka Hanzlíka.</p>
+          <p>Hraje na banjo Průcha (Spirit).</p>
+          <p><a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a></p>
+        </div>
+      </article>
+      <article id="zdenek-jahoda">
+        <img src="assets/img/foto/monogram-3.jpg" width="800" height="1200" alt="Zdeněk Jahoda" loading="lazy">
+        <div>
+          <h3>Zdeněk Jahoda</h3>
+          <p class="role">Mandolína, zpěv</p>
+          <p>Ve skupině působí od samotného počátku. V anketě České bluegrassové asociace byl několikrát oceněn jako mandolinista roku a od americké SPBGMA jako „best mandolin player“ (1998).</p>
+          <p>Spolupracuje nebo spolupracoval s různými hudebními uskupeními (Bill Keith, Chris Jones, Blanket, Fragment, s kterou vystupoval i v nashvillské Grand Ole Opry). Je též zván jako studiový hráč (Petr Spálený, Daniel Landa, Daniel Hůlka, Jitka Molavcová a další). Je členem skupiny Nugget, Groovy Lix, Jimmy Bozeman and The Lazy Pigs a vystupuje s Tonym Ackermanem.</p>
+          <p>Hraje na mandolínu Krishot.</p>
+          <p><a href="mailto:z.jahody@gmail.com">z.jahody@gmail.com</a></p>
+        </div>
+      </article>
+      <article id="jindra-vinkler">
+        <img src="assets/img/foto/monogram-5.jpg" width="800" height="1200" alt="Jindra Vinkler" loading="lazy">
+        <div>
+          <h3>Jindra Vinkler</h3>
+          <p class="role">Kytara, zpěv</p>
+          <p>Od začátku roku 2012 hrál s kapelou BlueGate, odkud přišel k Monogramu. Bluegrassu se začal věnovat v roce 2008, takže se teprve ohřívá a tvaruje. V samých začátcích si vybral cestu těžší, a to vlastní, jak tvorbou, tak i přístupem, neb ho kopírování a předělávání písní trápí.</p>
+          <p>Jeho paměť je na důležité věci velmi slabá a na zbytečnosti skvělá (kde bydlí, si pamatuje). Ocenění žádná nedostal, stačí mu, že toho zkazí co nejmíň.</p>
+          <p>Hraje na kytaru od Petra Stehna.</p>
+          <p><a href="mailto:eldarien@seznam.cz">eldarien@seznam.cz</a></p>
+        </div>
+      </article>
+      <article id="erik-banic">
+        <img src="assets/img/clenove/erik_02.jpg" width="700" height="1000" alt="Erik Banič" loading="lazy">
+        <div>
+          <h3>Erik Banič</h3>
+          <p class="role">Kontrabas, zpěv</p>
+          <p>Služebně nejmladší člen Monogramu pochází původně ze Slovenska. Nyní žije ve Zlíně.</p>
+          <p>Hrál ve skupinách Viagrass, Rough and Rocky Road, East-West.</p>
+          <p>Bluegrassovému kontrabasu se věnuje od roku 2008.</p>
+          <p><a href="mailto:erique@volny.cz">erique@volny.cz</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="news orange">
+      <h2>Novinky</h2>
+      <article>
+        <h3>Rozhovor Jaromíra Jahody s Donaldem Nitchiem pro Banjo Newsletter</h3>
+        <p>Český překlad si můžete stáhnout zde na našem webu ve formátu PDF.</p>
+        <p class="links"><a href="assets/files/banjo-newsletter-cz.pdf">Český překlad (PDF)</a> <a href="https://banjonews.com/2021-09/jaromir_jahoda_the_monogram_story.html" target="_blank" rel="noopener">Rozhovor anglicky</a></p>
+      </article>
+      <article>
+        <h3>Nové CD Simple Man právě v prodeji!</h3>
+        <p class="links"><a href="#obchod">Objednat CD</a></p>
+      </article>
+    </section>
+
+    <section class="photos" id="fotogalerie">
+      <div class="photos-head">
+        <h2>Fotogalerie</h2>
+        <div class="photos-nav"><button class="round press" type="button" data-scroll="-1" aria-label="Předchozí fotky"></button><button class="round press next" type="button" data-scroll="1" aria-label="Další fotky"></button></div>
+      </div>
+      <ul class="film" tabindex="0" aria-label="Fotografie">
+        <li><a href="assets/img/foto/monogram_4.jpg"><img src="assets/img/foto/monogram_4.jpg" width="1500" height="1500" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-on-stage.jpg"><img src="assets/img/foto/monogram-on-stage.jpg" width="2048" height="1387" alt="Monogram na pódiu" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/jarda_03.jpg"><img src="assets/img/foto/jarda_03.jpg" width="650" height="1000" alt="Jaromír Jahoda" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram_four.jpg"><img src="assets/img/foto/monogram_four.jpg" width="1500" height="885" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/zdenek_03.jpg"><img src="assets/img/foto/zdenek_03.jpg" width="650" height="1000" alt="Zdeněk Jahoda" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/jindra_03.jpg"><img src="assets/img/foto/jindra_03.jpg" width="650" height="1000" alt="Jindřich Vinkler" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram_02.jpg"><img src="assets/img/foto/monogram_02.jpg" width="2000" height="1385" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/erik_03.jpg"><img src="assets/img/foto/erik_03.jpg" width="650" height="1000" alt="Erik Banič" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram_01.jpg"><img src="assets/img/foto/monogram_01.jpg" width="2000" height="1325" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/jan_03.jpg"><img src="assets/img/foto/jan_03.jpg" width="650" height="1000" alt="Jan Kouba" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-bw.jpg"><img src="assets/img/foto/monogram-bw.jpg" width="1000" height="648" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-2019_02.jpg"><img src="assets/img/foto/monogram-2019_02.jpg" width="1500" height="1000" alt="Monogram, 2019" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-3.jpg"><img src="assets/img/foto/monogram-3.jpg" width="800" height="1200" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-4.jpg"><img src="assets/img/foto/monogram-4.jpg" width="800" height="1200" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-2019_01.jpg"><img src="assets/img/foto/monogram-2019_01.jpg" width="1500" height="1000" alt="Monogram, 2019" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-5.jpg"><img src="assets/img/foto/monogram-5.jpg" width="800" height="1200" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-6.jpg"><img src="assets/img/foto/monogram-6.jpg" width="800" height="1200" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-2.jpg"><img src="assets/img/foto/monogram-2.jpg" width="1200" height="800" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-7.jpg"><img src="assets/img/foto/monogram-7.jpg" width="800" height="1200" alt="Monogram" loading="lazy"></a></li>
+        <li><a href="assets/img/foto/monogram-1.jpg"><img src="assets/img/foto/monogram-1.jpg" width="1200" height="800" alt="Monogram" loading="lazy"></a></li>
+      </ul>
+    </section>
+
+    <section class="shop white" id="obchod">
+      <form data-mail="jahod250@gmail.com" novalidate>
+        <div class="goods">
+          <h2>Obchod</h2>
+          <ul>
+            <li data-name="Simple Man" data-year="2019" data-price="250"><img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt="" loading="lazy"><p><b>Simple Man</b> 2019, 250 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Simple Man">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Simple Man"><button class="press" type="button" data-step="1" aria-label="Přidat Simple Man">+</button></div></li>
+            <li data-name="Take It Easy" data-year="2015" data-price="200"><img src="assets/img/alba/take-it-easy.jpg" width="1000" height="1000" alt="" loading="lazy"><p><b>Take It Easy</b> 2015, 200 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Take It Easy">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Take It Easy"><button class="press" type="button" data-step="1" aria-label="Přidat Take It Easy">+</button></div></li>
+            <li data-name="Hit The Road" data-year="2010" data-price="200"><img src="assets/img/alba/hit.jpg" width="200" height="197" alt="" loading="lazy"><p><b>Hit The Road</b> 2010, 200 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Hit The Road">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Hit The Road"><button class="press" type="button" data-step="1" aria-label="Přidat Hit The Road">+</button></div></li>
+            <li data-name="Siesta" data-year="2000" data-price="200"><img src="assets/img/alba/siesta.jpg" width="200" height="199" alt="" loading="lazy"><p><b>Siesta</b> 2000, 200 Kč</p><div class="qty"><button class="press" type="button" data-step="-1" aria-label="Ubrat Siesta">−</button><input type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="Počet kusů Siesta"><button class="press" type="button" data-step="1" aria-label="Přidat Siesta">+</button></div></li>
+          </ul>
+          <p class="sum" aria-live="polite">K objednávce se připočte dobírka 80 Kč. <b>Celkem <output>0 Kč</output></b></p>
+          <p class="error" id="e-goods" hidden></p>
+        </div>
+        <div class="address">
+          <h3>Doručovací údaje</h3>
+          <div class="field"><label for="f-jmeno">Jméno</label><input id="f-jmeno" name="jmeno" autocomplete="given-name" required aria-describedby="e-jmeno"><p class="error" id="e-jmeno" hidden></p></div>
+          <div class="field"><label for="f-prijmeni">Příjmení</label><input id="f-prijmeni" name="prijmeni" autocomplete="family-name" required aria-describedby="e-prijmeni"><p class="error" id="e-prijmeni" hidden></p></div>
+          <div class="field full"><label for="f-ulice">Ulice a číslo</label><input id="f-ulice" name="ulice" autocomplete="street-address" required aria-describedby="e-ulice"><p class="error" id="e-ulice" hidden></p></div>
+          <div class="field"><label for="f-mesto">Město</label><input id="f-mesto" name="mesto" autocomplete="address-level2" required aria-describedby="e-mesto"><p class="error" id="e-mesto" hidden></p></div>
+          <div class="field"><label for="f-psc">PSČ</label><input id="f-psc" name="psc" autocomplete="postal-code" inputmode="numeric" required aria-describedby="e-psc"><p class="error" id="e-psc" hidden></p></div>
+          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email" hidden></p></div>
+          <div class="field"><label for="f-telefon">Telefon (nepovinné)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel" aria-describedby="e-telefon"><p class="error" id="e-telefon" hidden></p></div>
+          <div class="field full"><label for="f-zprava">Zpráva (nepovinné)</label><textarea id="f-zprava" name="zprava" rows="3"></textarea></div>
+          <div class="full"><button class="btn press" type="submit">Připravit objednávku</button></div>
+          <div class="full order" role="status" hidden>
+            <p>Objednávka je připravená ve vašem e-mailu, zbývá ji odeslat. Pokud se e-mail neotevřel, zkopírujte text a pošlete ho na jahod250@gmail.com.</p>
+            <pre></pre>
+            <button class="btn btn-line press" type="button" data-copy>Kopírovat text</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <h2>Kontakt</h2>
+      <div class="people">
+        <p><b>Jaromír Jahoda</b><a href="tel:+420603201392">+420 603 201 392</a><a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a></p>
+        <p><b>Zdeněk Jahoda</b><a href="tel:+420603152395">+420 603 152 395</a><a href="mailto:z.jahody@seznam.cz">z.jahody@seznam.cz</a></p>
+      </div>
+      <div class="files">
+        <h3>Pro pořadatele</h3>
+        <ul>
+          <li><a href="assets/files/monogram-stage-plan.pdf">Stage plan (PDF)</a></li>
+          <li><a href="assets/files/monogram-repertoarovy-list.pdf">Repertoárový list (PDF)</a></li>
+          <li><a href="assets/img/foto/monogram_4.jpg" download="monogram-promo-01.jpg">Promo foto 01 (JPG)</a></li>
+          <li><a href="assets/img/foto/monogram_four.jpg" download="monogram-promo-02.jpg">Promo foto 02 (JPG)</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot-grid">
-      <img class="foot-logo" src="assets/img/logo.svg" width="2220" height="645" alt="Monogram" loading="lazy">
-      <p>Jaromír Jahoda<br><a href="tel:+420603201392">+420 603 201 392</a><br><a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a></p>
-      <p>Zdeněk Jahoda<br><a href="tel:+420603152395">+420 603 152 395</a><br><a href="mailto:z.jahody@seznam.cz">z.jahody@seznam.cz</a></p>
-      <p><a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a><br><a href="kontakt.html#ke-stazeni">Ke stažení</a></p>
-    </div>
-    <p class="wrap copy">© <span data-year>2026</span> Monogram</p>
+  <footer>
+    <p>© <span data-current-year>2026</span> Monogram</p>
+    <p><a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a></p>
   </footer>
 
-  <div class="player" hidden>
-    <button class="player-toggle" type="button" aria-label="Pozastavit"></button>
-    <p class="player-title"><b></b><span></span></p>
-    <canvas class="player-string" aria-hidden="true"></canvas>
-    <input class="player-seek" type="range" min="0" max="1000" value="0" aria-label="Pozice ve skladbě">
-    <span class="player-time"></span>
-    <button class="player-close" type="button" aria-label="Zavřít přehrávač"></button>
+  <div class="player" role="region" aria-label="Přehrávač" hidden>
+    <button class="player-play press" type="button" aria-label="Pozastavit"><i aria-hidden="true"></i></button>
+    <p><b></b> <span></span></p>
+    <input type="range" min="0" max="1000" value="0" aria-label="Pozice ve skladbě">
+    <time></time>
+    <button class="player-close press" type="button">Zavřít</button>
   </div>
+
+  <dialog class="light" aria-label="Fotografie">
+    <img src="assets/img/foto/monogram_4.jpg" alt="">
+    <button class="round press" type="button" data-go="-1" aria-label="Předchozí"></button>
+    <button class="round press next" type="button" data-go="1" aria-label="Další"></button>
+    <button class="btn press" type="button" data-close>Zavřít</button>
+  </dialog>
 
   <script src="assets/js/koncerty.js"></script>
   <script src="assets/js/main.js"></script>
