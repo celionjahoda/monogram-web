@@ -10,35 +10,46 @@
   <meta property="og:title" content="Hudba | Monogram">
   <meta property="og:description" content="Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=2612221120">
+  <link rel="stylesheet" href="assets/css/style.css?v=2612221132">
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-  <nav class="nav stuck" aria-label="Hlavní menu">
-    <a class="nav-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
-    <a href="hudba.html" aria-current="page">Hudba</a>
-    <a href="vystoupeni.html">Vystoupení</a>
-    <a href="video.html">Video</a>
-    <a href="o-kapele.html">O kapele</a>
-    <a href="fotogalerie.html">Fotogalerie</a>
-    <a href="obchod.html">Obchod</a>
-    <a href="kontakt.html">Kontakt</a>
-    <span class="nav-mark" aria-hidden="true"></span>
-  </nav>
+  <header class="top">
+    <a class="top-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+    <button class="top-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Hlavní menu">
+      <span class="nav-mark" aria-hidden="true"></span>
+      <a href="hudba.html" aria-current="page">Hudba</a>
+      <a href="vystoupeni.html">Vystoupení</a>
+      <a href="video.html">Video</a>
+      <a href="o-kapele.html">O kapele</a>
+      <a href="fotogalerie.html">Fotogalerie</a>
+      <a href="obchod.html">Obchod</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </header>
 
-  <main id="obsah" class="page">
+  <main id="obsah" class="page wrap">
     <h1 class="title">Hudba</h1>
-    <div class="shelf">
-      <article class="disc open">
-        <button class="spine" type="button" id="tab-simple-man" aria-expanded="true" aria-controls="simple-man"><img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt="" loading="lazy"><b>Simple Man</b><span>2019</span></button>
-        <div class="album" id="simple-man" role="region" aria-labelledby="tab-simple-man">
-          <div class="album-in">
+    <div class="music">
+      <div class="picker" role="tablist" aria-label="Alba">
+        <button type="button" role="tab" id="tab-simple-man" aria-controls="simple-man" aria-selected="true"><img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt=""><span><b>Simple Man</b>2019</span></button>
+        <button type="button" role="tab" id="tab-take-it-easy" aria-controls="take-it-easy" aria-selected="false" tabindex="-1"><img src="assets/img/alba/take-it-easy.jpg" width="1000" height="1000" alt=""><span><b>Take It Easy</b>2015</span></button>
+        <button type="button" role="tab" id="tab-hit-the-road" aria-controls="hit-the-road" aria-selected="false" tabindex="-1"><img src="assets/img/alba/hit.jpg" width="200" height="197" alt=""><span><b>Hit The Road</b>2010</span></button>
+        <button type="button" role="tab" id="tab-cestou-odyssea" aria-controls="cestou-odyssea" aria-selected="false" tabindex="-1"><img src="assets/img/alba/cestou.jpg" width="200" height="199" alt=""><span><b>Cestou Odyssea</b>2004</span></button>
+        <button type="button" role="tab" id="tab-siesta" aria-controls="siesta" aria-selected="false" tabindex="-1"><img src="assets/img/alba/siesta.jpg" width="200" height="199" alt=""><span><b>Siesta</b>2000</span></button>
+        <button type="button" role="tab" id="tab-monogram-1997" aria-controls="monogram-1997" aria-selected="false" tabindex="-1"><img src="assets/img/alba/1997.jpg" width="200" height="200" alt=""><span><b>Monogram</b>1997</span></button>
+      </div>
+      <div>
+        <article class="album card" role="tabpanel" id="simple-man" aria-labelledby="tab-simple-man">
           <div class="album-head">
-            <img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt="" loading="lazy">
-            <h3>Simple Man</h3>
-            <p>2019</p>
-            <a class="btn" href="obchod.html#simple-man">Koupit CD za 250 Kč</a>
+            <img src="assets/img/alba/obal_monogram_simple-man.jpg" width="1000" height="909" alt="">
+            <div>
+              <h2>Simple Man</h2>
+              <p>2019</p>
+              <a class="btn" href="obchod.html#simple-man">Koupit CD za 250 Kč</a>
+            </div>
           </div>
           <ol>
               <li><div class="track"><i>1</i><b>Cold Story</b><span>Jindřich Vinkler</span><time>3:02</time></div></li>
@@ -55,18 +66,15 @@
               <li><div class="track"><i>12</i><b>Restless Kind</b><span>Jindřich Vinkler</span><time>2:02</time></div></li>
               <li><div class="track"><i>13</i><b>Son of a Farmer</b><span>Jindřich Vinkler</span><time>3:38</time></div></li>
             </ol>
-          </div>
-        </div>
-      </article>
-      <article class="disc">
-        <button class="spine" type="button" id="tab-take-it-easy" aria-expanded="false" aria-controls="take-it-easy"><img src="assets/img/alba/take-it-easy.jpg" width="1000" height="1000" alt="" loading="lazy"><b>Take It Easy</b><span>2015</span></button>
-        <div class="album" id="take-it-easy" role="region" aria-labelledby="tab-take-it-easy">
-          <div class="album-in">
+        </article>
+        <article class="album card" role="tabpanel" id="take-it-easy" aria-labelledby="tab-take-it-easy" hidden>
           <div class="album-head">
-            <img src="assets/img/alba/take-it-easy.jpg" width="1000" height="1000" alt="" loading="lazy">
-            <h3>Take It Easy</h3>
-            <p>2015</p>
-            <a class="btn" href="obchod.html#take-it-easy">Koupit CD za 200 Kč</a>
+            <img src="assets/img/alba/take-it-easy.jpg" width="1000" height="1000" alt="">
+            <div>
+              <h2>Take It Easy</h2>
+              <p>2015</p>
+              <a class="btn" href="obchod.html#take-it-easy">Koupit CD za 200 Kč</a>
+            </div>
           </div>
           <ol>
               <li><div class="track"><i>1</i><b>Marry Anne</b><span>Jindra Vinkler</span></div></li>
@@ -84,18 +92,15 @@
               <li><div class="track"><i>13</i><b>About This Town</b><span>Jindra Vinkler</span></div></li>
               <li><div class="track"><i>14</i><b>Train's Almost Gone</b><span>Jindra Vinkler</span></div></li>
             </ol>
-          </div>
-        </div>
-      </article>
-      <article class="disc">
-        <button class="spine" type="button" id="tab-hit-the-road" aria-expanded="false" aria-controls="hit-the-road"><img src="assets/img/alba/hit.jpg" width="200" height="197" alt="" loading="lazy"><b>Hit The Road</b><span>2010</span></button>
-        <div class="album" id="hit-the-road" role="region" aria-labelledby="tab-hit-the-road">
-          <div class="album-in">
+        </article>
+        <article class="album card" role="tabpanel" id="hit-the-road" aria-labelledby="tab-hit-the-road" hidden>
           <div class="album-head">
-            <img src="assets/img/alba/hit.jpg" width="200" height="197" alt="" loading="lazy">
-            <h3>Hit The Road</h3>
-            <p>2010</p>
-            <a class="btn" href="obchod.html#hit-the-road">Koupit CD za 200 Kč</a>
+            <img src="assets/img/alba/hit.jpg" width="200" height="197" alt="">
+            <div>
+              <h2>Hit The Road</h2>
+              <p>2010</p>
+              <a class="btn" href="obchod.html#hit-the-road">Koupit CD za 200 Kč</a>
+            </div>
           </div>
           <ol>
               <li><button class="track" type="button" data-src="assets/audio/hit-the-road.mp3"><i aria-hidden="true"></i><b>Hit The Road</b><span>Jakub Racek</span><time>2:05</time></button></li>
@@ -112,18 +117,15 @@
               <li><div class="track"><i>12</i><b>Kyrill</b><span>Zdeněk Jahoda</span></div></li>
               <li><div class="track"><i>13</i><b>Better Days</b><span>Pierre-Jean Lorre</span></div></li>
             </ol>
-          </div>
-        </div>
-      </article>
-      <article class="disc">
-        <button class="spine" type="button" id="tab-cestou-odyssea" aria-expanded="false" aria-controls="cestou-odyssea"><img src="assets/img/alba/cestou.jpg" width="200" height="199" alt="" loading="lazy"><b>Cestou Odyssea</b><span>2004</span></button>
-        <div class="album" id="cestou-odyssea" role="region" aria-labelledby="tab-cestou-odyssea">
-          <div class="album-in">
+        </article>
+        <article class="album card" role="tabpanel" id="cestou-odyssea" aria-labelledby="tab-cestou-odyssea" hidden>
           <div class="album-head">
-            <img src="assets/img/alba/cestou.jpg" width="200" height="199" alt="" loading="lazy">
-            <h3>Cestou Odyssea</h3>
-            <p>2004</p>
-            
+            <img src="assets/img/alba/cestou.jpg" width="200" height="199" alt="">
+            <div>
+              <h2>Cestou Odyssea</h2>
+              <p>2004</p>
+              
+            </div>
           </div>
           <ol>
               <li><button class="track" type="button" data-src="assets/audio/cestouodyssea.mp3"><i aria-hidden="true"></i><b>Cestou Odyssea</b><span>Universe</span><time>0:35</time></button></li>
@@ -141,18 +143,15 @@
               <li><div class="track"><i>13</i><b>Jake The Snake</b><span>Jakub Racek</span></div></li>
               <li><div class="track"><i>14</i><b>Novej den</b><span>Jakub Racek</span></div></li>
             </ol>
-          </div>
-        </div>
-      </article>
-      <article class="disc">
-        <button class="spine" type="button" id="tab-siesta" aria-expanded="false" aria-controls="siesta"><img src="assets/img/alba/siesta.jpg" width="200" height="199" alt="" loading="lazy"><b>Siesta</b><span>2000</span></button>
-        <div class="album" id="siesta" role="region" aria-labelledby="tab-siesta">
-          <div class="album-in">
+        </article>
+        <article class="album card" role="tabpanel" id="siesta" aria-labelledby="tab-siesta" hidden>
           <div class="album-head">
-            <img src="assets/img/alba/siesta.jpg" width="200" height="199" alt="" loading="lazy">
-            <h3>Siesta</h3>
-            <p>2000</p>
-            <a class="btn" href="obchod.html#siesta">Koupit CD za 200 Kč</a>
+            <img src="assets/img/alba/siesta.jpg" width="200" height="199" alt="">
+            <div>
+              <h2>Siesta</h2>
+              <p>2000</p>
+              <a class="btn" href="obchod.html#siesta">Koupit CD za 200 Kč</a>
+            </div>
           </div>
           <ol>
               <li><div class="track"><i>1</i><b>Ridin' My Thumb To Mexico</b><span>Johnny Rodriguez</span></div></li>
@@ -167,18 +166,15 @@
               <li><div class="track"><i>10</i><b>Steamroller</b><span>James Taylor</span></div></li>
               <li><button class="track" type="button" data-src="assets/audio/siesta.mp3"><i aria-hidden="true"></i><b>Siesta</b><span>Zdeněk Jahoda</span><time>0:16</time></button></li>
             </ol>
-          </div>
-        </div>
-      </article>
-      <article class="disc">
-        <button class="spine" type="button" id="tab-monogram-1997" aria-expanded="false" aria-controls="monogram-1997"><img src="assets/img/alba/1997.jpg" width="200" height="200" alt="" loading="lazy"><b>Monogram</b><span>1997</span></button>
-        <div class="album" id="monogram-1997" role="region" aria-labelledby="tab-monogram-1997">
-          <div class="album-in">
+        </article>
+        <article class="album card" role="tabpanel" id="monogram-1997" aria-labelledby="tab-monogram-1997" hidden>
           <div class="album-head">
-            <img src="assets/img/alba/1997.jpg" width="200" height="200" alt="" loading="lazy">
-            <h3>Monogram</h3>
-            <p>1997</p>
-            
+            <img src="assets/img/alba/1997.jpg" width="200" height="200" alt="">
+            <div>
+              <h2>Monogram</h2>
+              <p>1997</p>
+              
+            </div>
           </div>
           <ol>
               <li><div class="track"><i>1</i><b>Lord I Fell In Love With Thee</b><span>Zbyněk Bureš</span></div></li>
@@ -196,15 +192,30 @@
               <li><button class="track" type="button" data-src="assets/audio/you_can.mp3"><i aria-hidden="true"></i><b>You Can Have Her</b><span>traditional</span><time>0:27</time></button></li>
               <li><div class="track"><i>14</i><b>You'll Reap What You Have Sown</b><span>Zbyněk Bureš</span></div></li>
             </ol>
-          </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </main>
 
   <footer>
-    <p>© <span data-current-year>2026</span> Monogram</p>
-    <p><a href="tel:+420603201392">+420 603 201 392</a> <a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a> <a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a></p>
+    <div class="wrap">
+      <a class="foot-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+      <ul>
+        <li><a href="hudba.html">Hudba</a></li>
+        <li><a href="vystoupeni.html">Vystoupení</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="o-kapele.html">O kapele</a></li>
+        <li><a href="fotogalerie.html">Fotogalerie</a></li>
+        <li><a href="obchod.html">Obchod</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <p>
+        <a href="tel:+420603201392">+420 603 201 392</a>
+        <a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a>
+        <a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a>
+      </p>
+      <small>© <span data-current-year>2026</span> Monogram</small>
+    </div>
   </footer>
 
   <div class="player" role="region" aria-label="Přehrávač" hidden>
@@ -215,6 +226,6 @@
     <button class="player-close" type="button">Zavřít</button>
   </div>
 
-  <script src="assets/js/main.js?v=2612221120"></script>
+  <script src="assets/js/main.js?v=2612221132"></script>
 </body>
 </html>

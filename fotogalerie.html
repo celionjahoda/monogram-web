@@ -10,24 +10,27 @@
   <meta property="og:title" content="Fotogalerie | Monogram">
   <meta property="og:description" content="Pražská skupina Monogram působí na české i zahraniční hudební scéně již přes 30 let.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=2612221120">
+  <link rel="stylesheet" href="assets/css/style.css?v=2612221132">
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-  <nav class="nav stuck" aria-label="Hlavní menu">
-    <a class="nav-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
-    <a href="hudba.html">Hudba</a>
-    <a href="vystoupeni.html">Vystoupení</a>
-    <a href="video.html">Video</a>
-    <a href="o-kapele.html">O kapele</a>
-    <a href="fotogalerie.html" aria-current="page">Fotogalerie</a>
-    <a href="obchod.html">Obchod</a>
-    <a href="kontakt.html">Kontakt</a>
-    <span class="nav-mark" aria-hidden="true"></span>
-  </nav>
+  <header class="top">
+    <a class="top-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+    <button class="top-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Hlavní menu">
+      <span class="nav-mark" aria-hidden="true"></span>
+      <a href="hudba.html">Hudba</a>
+      <a href="vystoupeni.html">Vystoupení</a>
+      <a href="video.html">Video</a>
+      <a href="o-kapele.html">O kapele</a>
+      <a href="fotogalerie.html" aria-current="page">Fotogalerie</a>
+      <a href="obchod.html">Obchod</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </header>
 
-  <main id="obsah" class="page">
+  <main id="obsah" class="page wrap">
     <h1 class="title">Fotogalerie</h1>
     <ul class="wall">
       <li style="--r:1.000"><a href="assets/img/foto/monogram_4.jpg"><img src="assets/img/foto/monogram_4.jpg" width="1500" height="1500" alt="Monogram" loading="lazy"></a></li>
@@ -54,8 +57,24 @@
   </main>
 
   <footer>
-    <p>© <span data-current-year>2026</span> Monogram</p>
-    <p><a href="tel:+420603201392">+420 603 201 392</a> <a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a> <a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a></p>
+    <div class="wrap">
+      <a class="foot-logo" href="index.html" aria-label="Monogram, úvod"><img src="assets/img/logo.svg" width="2220" height="645" alt=""></a>
+      <ul>
+        <li><a href="hudba.html">Hudba</a></li>
+        <li><a href="vystoupeni.html">Vystoupení</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="o-kapele.html">O kapele</a></li>
+        <li><a href="fotogalerie.html">Fotogalerie</a></li>
+        <li><a href="obchod.html">Obchod</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <p>
+        <a href="tel:+420603201392">+420 603 201 392</a>
+        <a href="mailto:jahod250@gmail.com">jahod250@gmail.com</a>
+        <a href="https://www.facebook.com/monogramband" target="_blank" rel="noopener">Facebook</a>
+      </p>
+      <small>© <span data-current-year>2026</span> Monogram</small>
+    </div>
   </footer>
 
   <dialog class="light" aria-label="Fotografie">
@@ -65,6 +84,6 @@
     <button class="btn" type="button" data-close>Zavřít</button>
   </dialog>
 
-  <script src="assets/js/main.js?v=2612221120"></script>
+  <script src="assets/js/main.js?v=2612221132"></script>
 </body>
 </html>

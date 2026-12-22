@@ -12,12 +12,14 @@
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- menu: oranžová linka jezdí za myší a vrací se k aktuální stránce ---------- */
+  /* ---------- menu: podklad jezdí za myší a vrací se k aktuální stránce ---------- */
+  const top = $(".top");
   const nav = $(".nav");
   const mark = $(".nav-mark");
-  const links = $$(".nav a:not(.nav-logo)");
-  const here = $(".nav [aria-current]");
+  const links = $$("a", nav);
+  const here = $("[aria-current]", nav);
   const moveMark = (a, animate = true) => {
+    links.forEach((x) => x.classList.toggle("lit", x === a));
     nav.classList.toggle("marked", !!a);
     if (!a) return;
     if (!animate) mark.style.transition = "none";
@@ -27,12 +29,24 @@
   };
   new ResizeObserver(() => moveMark(here, false)).observe(nav);
   if (matchMedia("(hover: hover)").matches) {
-    links.forEach((a) => a.addEventListener("pointerenter", () => moveMark(a)));
+    links.forEach((a) => a.addEventListener("pointerenter", () => moveMark(a, nav.classList.contains("marked"))));
     nav.addEventListener("pointerleave", () => moveMark(here));
   }
-  if (here) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
+  const menuButton = $(".top-menu");
+  const toggleMenu = (open) => {
+    top.classList.toggle("open", open);
+    document.body.classList.toggle("locked", open);
+    menuButton.setAttribute("aria-expanded", open);
+    menuButton.textContent = open ? "Zavřít" : "Menu";
+  };
+  menuButton.addEventListener("click", () => toggleMenu(!top.classList.contains("open")));
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && top.classList.contains("open")) { toggleMenu(false); menuButton.focus(); }
+  });
+  addEventListener("pageshow", () => toggleMenu(false));
+  matchMedia("(min-width: 901px)").addEventListener("change", () => toggleMenu(false));
   if ($(".hero")) {
-    new IntersectionObserver(([e]) => nav.classList.toggle("stuck", !e.isIntersecting)).observe($(".hero"));
+    new IntersectionObserver(([e]) => top.classList.toggle("over", e.isIntersecting), { rootMargin: "-90px 0px 0px" }).observe($(".hero h1"));
   }
 
   /* ---------- přepínače ---------- */
@@ -105,12 +119,25 @@
     }
   }
 
-  /* ---------- alba: police s CD, otevřené je vždy jedno ---------- */
-  const discs = $$(".disc");
-  discs.forEach((d) => $(".spine", d).addEventListener("click", () => discs.forEach((x) => {
-    x.classList.toggle("open", x === d);
-    $(".spine", x).setAttribute("aria-expanded", x === d);
-  })));
+  /* ---------- alba: vlevo seznam, vpravo vybrané album ---------- */
+  const tabs = $$('[role="tab"]');
+  const openAlbum = (tab) => tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => openAlbum(t));
+    t.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      openAlbum(next);
+      next.focus();
+    });
+  });
 
   /* ---------- přehrávač ---------- */
   if ($(".player")) {
@@ -120,7 +147,7 @@
     const tracks = $$("button.track");
     let current = null;
     const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-    const albumOf = (t) => t.closest(".disc");
+    const albumOf = (t) => t.closest(".album");
     const sync = () => {
       const playing = !audio.paused;
       player.classList.toggle("playing", playing);
@@ -135,7 +162,7 @@
       current = t;
       audio.src = t.dataset.src;
       $("p b", player).textContent = $("b", t).textContent;
-      $("p span", player).textContent = $("h3", albumOf(t)).textContent;
+      $("p span", player).textContent = $("h2", albumOf(t)).textContent;
       player.hidden = false;
       document.body.classList.add("has-player");
       start();
@@ -177,7 +204,7 @@
       f.referrerPolicy = "strict-origin-when-cross-origin";
       screen.replaceChildren(f);
       $$(".playlist a").forEach((x) => { if (x.dataset.id === a.dataset.id) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
-      if (screen.getBoundingClientRect().top < nav.offsetHeight) scrollTo({ top: 0 });
+      if (screen.getBoundingClientRect().top < 0) scrollTo({ top: 0 });
       f.focus({ preventScroll: true });
     }));
   }
