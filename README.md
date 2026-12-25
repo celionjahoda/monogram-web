@@ -4,7 +4,7 @@ Statické stránky (HTML, CSS, JavaScript). Nic se nesestavuje. Menu a patička 
 
 - `index.html` – úvod: přehled a novinky
 - `hudba.html`, `vystoupeni.html`, `video.html`, `o-kapele.html`, `fotogalerie.html`, `obchod.html`, `kontakt.html` – jednotlivé kategorie
-- `assets/css/style-6.css` – vzhled, barvy jsou nahoře v `:root`
+- `assets/css/style-7.css` – vzhled, barvy jsou nahoře v `:root`
 - `assets/js/koncerty.js` – seznam vystoupení
 - `assets/js/main-6.js` – menu, alba, přehrávač, fotky, objednávka
 - `assets/img/kapela.webp`, `kapela-cela.webp` – vystřižená kapela pro úvod (počítač, mobil)
@@ -23,9 +23,9 @@ Web podle data sám pozná, jestli je vystoupení nadcházející, nebo uplynul�
 
 Prohlížeč si stránky i styly pamatuje asi 10 minut a každý soubor zvlášť. Kdyby se soubor přepsal, stará stránka by si mohla načíst nové styly a rozbila by se. `?v=` tomu nezabrání, server pod starým číslem vydá nový soubor. Proto:
 
-1. Změněný soubor uložte pod novým číslem, třeba `style-7.css` nebo `main-7.js`.
+1. Změněný soubor uložte pod novým číslem, třeba `style-8.css` nebo `main-7.js`.
 2. Přepište název ve všech HTML souborech.
-3. Předchozí verzi nechte ležet a smažte ji až při některé z dalších úprav. Stejně tak obrázky. (`style.css` a `main.js` bez čísla jsou předchozí verze.)
+3. Předchozí verzi nechte ležet a smažte ji až při některé z dalších úprav. Stejně tak obrázky. (Teď jsou to `style-6.css`, `style.css` a `main.js`.)
 
 U `koncerty.js` stačí zvýšit číslo za `?v=`.
 
